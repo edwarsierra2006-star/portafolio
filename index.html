@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edwar Sierra | Desarrollo de Software & Soluciones a Medida</title>
+  <meta name="description" content="Desarrollo de sistemas de gestión (ERP/Inventario), aplicaciones de escritorio offline-first y plataformas web enfocadas a resultados de negocio." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Navegación -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="logo">Edwar<span>.dev</span></a>
+      <nav class="nav-links">
+        <a href="#proyectos" data-i18n="nav_projects">Proyectos</a>
+        <a href="#servicios" data-i18n="nav_services">Servicios</a>
+        <a href="#proceso" data-i18n="nav_process">Metodología</a>
+        <a href="#contacto" class="btn-nav" data-i18n="nav_contact">Cotizar Proyecto</a>
+        <button id="lang-toggle" class="lang-btn" aria-label="Cambiar idioma">EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="badge" data-i18n="hero_badge">Disponible para proyectos freelance</span>
+        <h1 data-i18n="hero_title">Software a medida que ordena tus operaciones y escala tu negocio.</h1>
+        <p data-i18n="hero_subtitle">
+          Desarrollo sistemas de contabilidad e inventario (offline-first), aplicaciones de escritorio y plataformas web de alto rendimiento diseñadas para eliminar procesos manuales y errores operativos.
+        </p>
+        <div class="hero-actions">
+          <a href="#contacto" class="btn btn-primary" data-i18n="hero_cta_primary">Solicitar diagnóstico gratuito</a>
+          <a href="#proyectos" class="btn btn-secondary" data-i18n="hero_cta_secondary">Ver casos reales</a>
+        </div>
+        <div class="hero-metrics">
+          <div>
+            <strong>Offline-First</strong>
+            <span data-i18n="metric_1">Operación sin depender de internet estable</span>
+          </div>
+          <div>
+            <strong>SQL & Backend</strong>
+            <span data-i18n="metric_2">Integridad de datos y auditoría real</span>
+          </div>
+          <div>
+            <strong>100% A Medida</strong>
+            <span data-i18n="metric_3">Sin licencias mensuales abusivas</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proyectos / Casos de Éxito -->
+  <section id="proyectos" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-i18n="projects_title">Sistemas y Plataformas Desarrolladas</h2>
+        <p data-i18n="projects_subtitle">Soluciones reales construidas para resolver problemas de control financiero, logística y presencia comercial.</p>
+        
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all" data-i18n="filter_all">Todos</button>
+          <button class="filter-btn" data-filter="erp" data-i18n="filter_erp">ERP & Gestión</button>
+          <button class="filter-btn" data-filter="web" data-i18n="filter_web">Web & Negocios</button>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Proyecto 1: Vortex Contable -->
+        <article class="project-card" data-category="erp">
+          <div class="project-media">
+            <img src="assets/img/vortex-contable.jpg" alt="Vortex Contable Enterprise" loading="lazy" />
+            <span class="project-tag" data-i18n="tag_desktop">Escritorio / ERP</span>
+          </div>
+          <div class="project-body">
+            <h3>Vortex Contable Enterprise</h3>
+            <p class="project-desc" data-i18n="p1_desc">
+              Sistema integral de contabilidad de partida doble y control de inventario para Mipymes. Diseñado para operar 100% offline con PostgreSQL local, soporte multimoneda (CUP, USD, MLC, EUR) e importación masiva desde Excel.
+            </p>
+            <ul class="project-highlights">
+              <li data-i18n="p1_h1">Libro Mayor inmutable con trazabilidad y auditoría.</li>
+              <li data-i18n="p1_h2">Control de cuentas por cobrar/pagar, caja y bancos.</li>
+              <li data-i18n="p1_h3">Cero dependencia de conexión continua a internet.</li>
+            </ul>
+            <div class="tech-stack">
+              <span>Python</span><span>PostgreSQL</span><span>Desktop UI</span><span>Excel/XLSX</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyecto 2: SGI 2.0 Inventario Bimoneda -->
+        <article class="project-card" data-category="erp">
+          <div class="project-media gallery-container" data-images='["assets/img/sgi-dashboard.png","assets/img/sgi-login.png"]'>
+            <img src="assets/img/sgi-dashboard.png" alt="SGI 2.0 Inventario Bimoneda" loading="lazy" />
+            <span class="project-tag" data-i18n="tag_inventory">Gestión Bimoneda</span>
+            <button class="gallery-next" title="Ver siguiente captura">›</button>
+          </div>
+          <div class="project-body">
+            <h3>SGI 2.0 — Inventario Bimoneda</h3>
+            <p class="project-desc" data-i18n="p2_desc">
+              Plataforma de control de existencias y análisis financiero en tiempo real con tasa de cambio global USD/CUP. Optimizada para almacenes con múltiples centros de destino y control estricto de vencimientos.
+            </p>
+            <ul class="project-highlights">
+              <li data-i18n="p2_h1">Kardex inmutable y rotación por lotes FIFO/FEFO.</li>
+              <li data-i18n="p2_h2">Alertas de stock crítico, mermas y créditos a centros.</li>
+              <li data-i18n="p2_h3">Respaldo de base de datos en un clic y control de roles.</li>
+            </ul>
+            <div class="tech-stack">
+              <span>Python / Django</span><span>SQL</span><span>JavaScript</span><span>Analytics</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyecto 3: Clásico Comex -->
+        <article class="project-card" data-category="web">
+          <div class="project-media">
+            <img src="assets/img/clasico-comex.jpg" alt="Clásico Comex Comercio Exterior" loading="lazy" />
+            <span class="project-tag" data-i18n="tag_b2b">Portal Corporativo B2B</span>
+          </div>
+          <div class="project-body">
+            <h3>Clásico Comex — Comercio Exterior</h3>
+            <p class="project-desc" data-i18n="p3_desc">
+              Sitio web corporativo orientado a la captación de clientes B2B para operaciones de importación/exportación entre España y Cuba, proyectando confianza institucional y trazabilidad operativa.
+            </p>
+            <ul class="project-highlights">
+              <li data-i18n="p3_h1">Arquitectura enfocada en conversión y evaluación de operaciones.</li>
+              <li data-i18n="p3_h2">Visualización clara de protocolos aduanales y auditoría pre-embarque.</li>
+              <li data-i18n="p3_h3">Carga ultrarrápida optimizada para redes móviles e internacionales.</li>
+            </ul>
+            <div class="tech-stack">
+              <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>UI/UX B2B</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyecto 4: Café & Garritas -->
+        <article class="project-card" data-category="web">
+          <div class="project-media gallery-container" data-images='["assets/img/cafe-garritas-1.jpg","assets/img/cafe-garritas-2.png","assets/img/cafe-garritas-3.jpg"]'>
+            <img src="assets/img/cafe-garritas-1.jpg" alt="Café & Garritas Web" loading="lazy" />
+            <span class="project-tag" data-i18n="tag_webapp">Web Comercial & Reservas</span>
+            <button class="gallery-next" title="Ver siguiente captura">›</button>
+          </div>
+          <div class="project-body">
+            <h3>Café & Garritas — Cafetería & Refugio</h3>
+            <p class="project-desc" data-i18n="p4_desc">
+              Plataforma web diseñada para gestionar reservas de mesas, exhibir el menú temático y centralizar procesos de adopción responsable con una experiencia visual cálida y accesible.
+            </p>
+            <ul class="project-highlights">
+              <li data-i18n="p4_h1">Flujo intuitivo de reservas y navegación por secciones.</li>
+              <li data-i18n="p4_h2">Catálogo interactivo de residentes para adopción.</li>
+              <li data-i18n="p4_h3">Diseño responsivo adaptado a dispositivos móviles.</li>
+            </ul>
+            <div class="tech-stack">
+              <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Responsive Design</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Servicios -->
+  <section id="servicios" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-i18n="services_title">¿Cómo puedo ayudar a tu negocio?</h2>
+        <p data-i18n="services_subtitle">Desarrollo práctico orientado a reducir costos operativos y automatizar tareas repetitivas.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <h3 data-i18n="s1_title">Sistemas de Gestión & ERP</h3>
+          <p data-i18n="s1_desc">Control de inventarios, facturación, contabilidad multimoneda y reportes financieros hechos a la medida de tu flujo real, sin funciones innecesarias.</p>
+        </div>
+        <div class="service-card">
+          <h3 data-i18n="s2_title">Aplicaciones de Escritorio (Windows)</h3>
+          <p data-i18n="s2_desc">Software rápido, seguro y offline-first con bases de datos locales (PostgreSQL/SQLite) y exportación directa a Excel y PDF.</p>
+        </div>
+        <div class="service-card">
+          <h3 data-i18n="s3_title">Desarrollo Web & Automatización</h3>
+          <p data-i18n="s3_desc">Sitios corporativos de alta conversión, paneles administrativos web, extracción de datos y automatización de procesos comerciales.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto" class="section">
+    <div class="container contact-box">
+      <div class="contact-info">
+        <h2 data-i18n="contact_title">Hablemos de tu proyecto</h2>
+        <p data-i18n="contact_subtitle">Cuéntame qué proceso quieres automatizar o qué sistema necesita tu empresa. Te responderé con una propuesta técnica clara y sin compromiso.</p>
+        <div class="direct-links">
+          <!-- Reemplaza con tu número de WhatsApp y correo real -->
+          <a href="https://wa.me/59761281?text=Hola%20Edwar,%20vi%20tu%20portafolio%20y%20me%20interesa%20cotizar%20un%20proyecto" target="_blank" rel="noopener" class="btn btn-whatsapp">
+            WhatsApp Directo
+          </a>
+          <a href="mailto:edwarsierra2006@gmail.com" class="btn btn-secondary">tuemail@dominio.com</a>
+        </div>
+      </div>
+
+      <!-- Formulario estático listo para Formspree o Web3Forms -->
+      <form class="contact-form" action="https://formspree.io/f/TU_CODIGO_AQUI" method="POST">
+        <div class="form-group">
+          <label for="name" data-i18n="form_name">Nombre o Empresa</label>
+          <input type="text" id="name" name="name" required />
+        </div>
+        <div class="form-group">
+          <label for="contact" data-i18n="form_contact">WhatsApp o Correo Electrónico</label>
+          <input type="text" id="contact" name="contact" required />
+        </div>
+        <div class="form-group">
+          <label for="message" data-i18n="form_message">¿Qué necesitas desarrollar?</label>
+          <textarea id="message" name="message" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary full-width" data-i18n="form_submit">Enviar consulta</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year"></span> Edwar Sierra — <span data-i18n="footer_rights">Desarrollo de Software a Medida.</span></p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
