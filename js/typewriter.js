@@ -1,4 +1,7 @@
-/* Snippet animado tipo typewriter en el Hero. 3 snippets rotando. */
+/* Snippet animado tipo typewriter en el Hero. 3 snippets rotando.
+   - Líneas cortas (<= ~40 caracteres) para que quepan en móviles de 320-360px.
+   - El alto del <pre> se fija vía --lines (snippet más largo): nunca cambia mientras se escribe.
+   - Se pausa cuando no está visible o la pestaña está oculta (ahorra batería). */
 (function () {
   const SNIPPETS = [
     {
@@ -7,13 +10,13 @@
       code:
 `from decimal import Decimal
 
-def post_entry(entry: Entry) -> bool:
-    # Partida doble: débitos == créditos
+def post_entry(entry):
+    # Partida doble: D == C
     if entry.debits != entry.credits:
-        raise ValueError("Asiento descuadrado")
+        raise ValueError("Descuadre")
     with db.transaction():
         db.insert(entry.as_row())
-        kardex.append(entry.movements())
+        kardex.append(entry.moves())
     return True`
     },
     {
@@ -33,14 +36,15 @@ ORDER BY fecha;`
       file: "sw.js",
       lang: "javascript",
       code:
-`self.addEventListener("fetch", (e) => {
+`self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET") return;
   e.respondWith(
-    caches.match(req).then((hit) =>
-      hit || fetch(req).then((res) => {
+    caches.match(req).then(hit =>
+      hit || fetch(req).then(res => {
         const copy = res.clone();
-        caches.open("v1").then((c) => c.put(req, copy));
+        caches.open("v1")
+          .then(c => c.put(req, copy));
         return res;
       })
     )
@@ -50,55 +54,82 @@ ORDER BY fecha;`
   ];
 
   let idx = 0;
+  let pos = 0;
   let timer = null;
+  let visible = true;
+  let textNode = null;
+  let fileEl, codeEl, preEl;
 
-  function type(text, el, done) {
-    let i = 0;
-    el.textContent = "";
-    const step = () => {
-      if (i >= text.length) { done(); return; }
-      const chunk = text.slice(i, i + 2);
-      el.textContent += chunk;
-      i += chunk.length;
-      timer = setTimeout(step, 12);
-    };
-    step();
-  }
-
-  function cycle() {
-    const fileEl = document.getElementById("snippet-file");
-    const codeEl = document.getElementById("snippet-code");
-    if (!fileEl || !codeEl) return;
-    const s = SNIPPETS[idx];
+  function prepare(i) {
+    const s = SNIPPETS[i];
     fileEl.textContent = s.file;
     codeEl.className = "language-" + s.lang;
+    codeEl.textContent = "";
+    textNode = document.createTextNode("");
+    codeEl.appendChild(textNode);
+    pos = 0;
+  }
 
-    const finish = () => {
-      if (window.Prism && Prism.highlightElement) Prism.highlightElement(codeEl);
+  function highlight() {
+    if (window.Prism && Prism.highlightElement) Prism.highlightElement(codeEl);
+  }
+
+  function tick() {
+    timer = null;
+    if (!visible || document.hidden) return;
+    const code = SNIPPETS[idx].code;
+
+    if (pos < code.length) {
+      const next = Math.min(pos + 2, code.length);
+      textNode.data += code.slice(pos, next);
+      pos = next;
+      timer = setTimeout(tick, 14);
+    } else {
+      highlight();
       timer = setTimeout(() => {
         idx = (idx + 1) % SNIPPETS.length;
-        cycle();
+        prepare(idx);
+        tick();
       }, 2600);
-    };
+    }
+  }
 
-    type(s.code, codeEl, finish);
+  function resume() {
+    if (!timer) tick();
   }
 
   function init() {
+    fileEl = document.getElementById("snippet-file");
+    codeEl = document.getElementById("snippet-code");
+    if (!fileEl || !codeEl) return;
+    preEl = codeEl.parentElement;
+
+    // Alto fijo = snippet con más líneas
+    const maxLines = Math.max.apply(null, SNIPPETS.map((s) => s.code.split("\n").length));
+    if (preEl) preEl.style.setProperty("--lines", String(maxLines));
+
     const reduce =
       window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
-      const fileEl = document.getElementById("snippet-file");
-      const codeEl = document.getElementById("snippet-code");
-      if (fileEl && codeEl) {
-        fileEl.textContent = SNIPPETS[0].file;
-        codeEl.textContent = SNIPPETS[0].code;
-        codeEl.className = "language-" + SNIPPETS[0].lang;
-        if (window.Prism) Prism.highlightElement(codeEl);
-      }
+      fileEl.textContent = SNIPPETS[0].file;
+      codeEl.textContent = SNIPPETS[0].code;
+      codeEl.className = "language-" + SNIPPETS[0].lang;
+      highlight();
       return;
     }
-    cycle();
+
+    prepare(0);
+
+    const box = document.querySelector(".hero-snippet");
+    if (box && "IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        visible = entries[entries.length - 1].isIntersecting;
+        if (visible) resume();
+      }, { threshold: 0.05 }).observe(box);
+    }
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) resume(); });
+
+    tick();
   }
 
   document.addEventListener("DOMContentLoaded", init);

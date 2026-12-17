@@ -56,7 +56,8 @@
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const isSmall = () => window.innerWidth <= 768;
+    let w = 0, h = 0, lastW = 0, lastFrame = 0, dpr = 1;
     let particles = [];
     let mouse = { x: -9999, y: -9999 };
     let raf = null;
@@ -64,14 +65,18 @@
 
     function resize() {
       w = window.innerWidth;
-      h = window.innerHeight;
+      const small = w <= 768;
+      dpr = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2);
+      // En móvil la barra de URL cambia innerHeight al hacer scroll: usamos la altura mayor
+      h = small ? Math.max(window.innerHeight, (window.screen && window.screen.height) || 0) : window.innerHeight;
+      lastW = w;
       canvas.width = w * dpr;
       canvas.height = h * dpr;
       canvas.style.width = w + "px";
       canvas.style.height = h + "px";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = Math.min(70, Math.floor((w * h) / 22000));
+      const count = small ? Math.min(26, Math.floor((w * h) / 26000)) : Math.min(70, Math.floor((w * h) / 22000));
       particles = [];
       for (let i = 0; i < count; i++) {
         particles.push({
@@ -89,6 +94,10 @@
 
     function draw() {
       if (!running) return;
+      const now = performance.now();
+      // ~30 fps en móvil: menos batería y menos tirones
+      if (isSmall() && now - lastFrame < 33) { raf = requestAnimationFrame(draw); return; }
+      lastFrame = now;
       ctx.clearRect(0, 0, w, h);
 
       // Gradient mesh sutil
@@ -169,7 +178,8 @@
       if (raf) { cancelAnimationFrame(raf); raf = null; }
     }
 
-    window.addEventListener("resize", resize);
+    // En Android 'resize' salta al ocultarse la barra de URL; solo reconstruimos si cambia el ANCHO
+    window.addEventListener("resize", () => { if (!isSmall() || window.innerWidth !== lastW) resize(); });
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) stop(); else start();
     });

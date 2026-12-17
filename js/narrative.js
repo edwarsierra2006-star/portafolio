@@ -15,7 +15,8 @@
     });
 
     // Scroll narrative: secciones disparan tabs
-    if ("IntersectionObserver" in window) {
+    // En móvil el mockup queda fuera de pantalla al llegar a estas secciones: no hace falta cambiar pestañas
+    if ("IntersectionObserver" in window && !window.matchMedia("(max-width: 980px)").matches) {
       const map = [
         { sel: ".hero", tab: "sgi" },
         { sel: "#proyectos", tab: "vortex" },
@@ -24,13 +25,13 @@
       const io = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            if (entry.isIntersecting && entry.intersectionRatio > 0.4) {
+            if (entry.isIntersecting) {
               const found = map.find((m) => entry.target.matches(m.sel));
               if (found) activateTab(found.tab);
             }
           });
         },
-        { threshold: [0.4, 0.6] }
+        { rootMargin: "-45% 0px -45% 0px", threshold: 0 }
       );
       map.forEach((m) => {
         const el = document.querySelector(m.sel);
