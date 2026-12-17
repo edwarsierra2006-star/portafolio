@@ -3,7 +3,7 @@
    - Assets: cache-first + revalidación en background
    - Instalación resiliente: si falta una imagen no rompe el SW
 */
-const CACHE_NAME = "edwar-dev-v3";
+const CACHE_NAME = "edwar-dev-v4";
 
 const CORE_ASSETS = [
   "./",
