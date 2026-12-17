@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="es" data-theme="dark">
 <head>
@@ -499,4 +500,507 @@
   <script src="js/theme.js" defer></script>
   <script src="js/typewriter.js" defer></script>
 </body>
+=======
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Edwar Sierra | Desarrollo de Software &amp; Soluciones a Medida</title>
+  <meta name="description" content="Desarrollo de sistemas de gestión (ERP/Inventario), aplicaciones de escritorio offline-first y plataformas web enfocadas a resultados de negocio." />
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#3b82f6" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Edwar Sierra | Desarrollo de Software &amp; Soluciones a Medida" />
+  <meta property="og:description" content="Sistemas ERP, control de inventario offline-first y desarrollo web de alto rendimiento." />
+  <meta property="og:image" content="assets/img/vortex-contable.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css" />
+
+  <!-- JSON-LD: Person + WebSite + SoftwareSourceCode -->
+  <!-- Sustituye https://edwarsierra.dev/ por tu URL real -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://edwarsierra.dev/#person",
+        "name": "Edwar Sierra",
+        "jobTitle": "Desarrollador de Software",
+        "email": "mailto:edwarsierra2006@gmail.com",
+        "telephone": "+5359761281",
+        "url": "https://edwarsierra.dev/",
+        "sameAs": ["https://wa.me/5359761281"],
+        "knowsAbout": ["ERP","Contabilidad","Inventario","Offline-First","Python","Django","PostgreSQL","JavaScript","Desarrollo Web"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://edwarsierra.dev/#website",
+        "url": "https://edwarsierra.dev/",
+        "name": "Edwar Sierra | Desarrollo de Software",
+        "inLanguage": ["es","en"],
+        "publisher": { "@id": "https://edwarsierra.dev/#person" }
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Vortex Contable Enterprise",
+        "description": "Sistema integral de contabilidad de partida doble y control de inventario offline-first para Mipymes.",
+        "programmingLanguage": ["Python","SQL"],
+        "author": { "@id": "https://edwarsierra.dev/#person" }
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "SGI 2.0 — Inventario Bimoneda",
+        "description": "Plataforma de control de existencias y análisis financiero en tiempo real con tasa global USD/CUP.",
+        "programmingLanguage": ["Python","JavaScript","SQL"],
+        "author": { "@id": "https://edwarsierra.dev/#person" }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <header class="navbar-wrap">
+    <div class="container">
+      <div class="navbar">
+        <a href="#" class="logo">
+          <span class="logo-dot" aria-hidden="true"></span>
+          <span>Edwar<span>.dev</span></span>
+        </a>
+        <nav class="nav-links" aria-label="Navegación principal">
+          <a href="#proyectos" data-i18n="nav_projects">Proyectos</a>
+          <a href="#servicios" data-i18n="nav_services">Servicios</a>
+          <a href="#proceso" data-i18n="nav_process">Metodología</a>
+          <a href="#contacto" class="btn-nav" data-i18n="nav_contact">Cotizar Proyecto</a>
+          <button id="theme-toggle" class="icon-btn" type="button" aria-label="Cambiar tema" title="Tema (Ctrl+K → theme)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+          </button>
+          <button id="palette-toggle" class="icon-btn" type="button" aria-label="Abrir paleta de comandos" title="Comandos (Ctrl+K)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2"/>
+              <path d="M7 9l3 3-3 3M13 15h4"/>
+            </svg>
+          </button>
+          <button id="lang-toggle" class="lang-btn" type="button" aria-label="Cambiar idioma">EN</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text reveal">
+        <span class="badge" data-i18n="hero_badge">Disponible para proyectos freelance</span>
+        <h1 data-i18n-html="hero_title">
+          Software a medida que <span class="h1-accent">ordena tus operaciones y</span> escala tu negocio.
+        </h1>
+        <p class="hero-subtitle" data-i18n="hero_subtitle">
+          Desarrollo sistemas de contabilidad e inventario (offline-first), aplicaciones de escritorio y plataformas web de alto rendimiento diseñadas para eliminar procesos manuales y errores operativos.
+        </p>
+
+        <div class="hero-snippet" aria-hidden="true">
+          <div class="snippet-bar">
+            <span class="snippet-dot"></span><span class="snippet-dot"></span><span class="snippet-dot"></span>
+            <span class="snippet-file" id="snippet-file">ledger.py</span>
+          </div>
+          <pre class="snippet-pre"><code id="snippet-code" class="language-python"></code></pre>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#contacto" class="btn btn-primary" data-i18n="hero_cta_primary">Solicitar diagnóstico gratuito</a>
+          <a href="#proyectos" class="btn btn-secondary" data-i18n="hero_cta_secondary">Ver casos reales</a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
+            <span data-i18n="metric_1_title">Offline-First</span>
+          </div>
+          <div class="metric-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5" /></svg>
+            <span data-i18n="metric_2_title">SQL &amp; Backend</span>
+          </div>
+          <div class="metric-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg>
+            <span data-i18n="metric_3_title">100% A Medida</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-mockup reveal" aria-label="Vista previa interactiva de sistemas ERP e inventario">
+        <div class="dash-window">
+          <div class="dash-titlebar">
+            <span class="dash-dot d-red"></span>
+            <span class="dash-dot d-yellow"></span>
+            <span class="dash-dot d-green"></span>
+          </div>
+
+          <div class="dash-shell">
+            <div class="dash-sidebar" role="tablist" aria-label="Vistas del sistema">
+              <div class="dash-brand-mini" aria-hidden="true">
+                <span class="mini-badge"></span>
+                <span class="mini-line w-70"></span>
+              </div>
+              <button type="button" role="tab" aria-selected="true" aria-controls="dash-main" class="dash-nav-item active" data-dash-tab="sgi">SGI 2.0</button>
+              <button type="button" role="tab" aria-selected="false" aria-controls="dash-main" class="dash-nav-item" data-dash-tab="vortex">Vortex ERP</button>
+              <button type="button" role="tab" aria-selected="false" aria-controls="dash-main" class="dash-nav-item" data-dash-tab="sync">Offline Sync</button>
+            </div>
+
+            <div class="dash-main" id="dash-main" role="tabpanel">
+              <div class="dash-header-row">
+                <div>
+                  <div class="dash-app-title" id="dash-title">SGI 2.0</div>
+                  <div class="dash-app-sub" id="dash-sub">Control de existencias y libro mayor offline-first</div>
+                </div>
+                <span class="dash-pill-btn" id="dash-pill">Sync Local OK</span>
+              </div>
+
+              <div class="dash-top-cards">
+                <div class="dash-mini-card" data-dash-card="0">
+                  <span class="mc-label">Stock Activo</span>
+                  <strong class="mc-val">98.4%</strong>
+                </div>
+                <div class="dash-mini-card" data-dash-card="1">
+                  <span class="mc-label">FIFO / FEFO</span>
+                  <strong class="mc-val ok">Auditado</strong>
+                </div>
+                <div class="dash-mini-card" data-dash-card="2">
+                  <span class="mc-label">Bimoneda</span>
+                  <strong class="mc-val">USD / CUP</strong>
+                </div>
+                <div class="dash-mini-card" data-dash-card="3">
+                  <span class="mc-label">Respaldo SQL</span>
+                  <strong class="mc-val info">Activo</strong>
+                </div>
+              </div>
+
+              <div class="dash-charts-row">
+                <div class="dash-panel">
+                  <div class="panel-title" data-i18n="chart_1">Flujo Operativo</div>
+                  <svg class="line-svg" viewBox="0 0 220 82" fill="none" aria-hidden="true">
+                    <line x1="0" y1="20" x2="220" y2="20" stroke="rgba(148,163,184,0.12)" stroke-dasharray="3 3" />
+                    <line x1="0" y1="45" x2="220" y2="45" stroke="rgba(148,163,184,0.12)" stroke-dasharray="3 3" />
+                    <line x1="0" y1="70" x2="220" y2="70" stroke="rgba(148,163,184,0.12)" stroke-dasharray="3 3" />
+                    <path data-dash-line d="M8 62 C45 58, 65 32, 102 38 C138 44, 162 22, 212 16" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round" />
+                    <path data-dash-line-fill d="M8 62 C45 58, 65 32, 102 38 C138 44, 162 22, 212 16 L212 78 L8 78 Z" fill="rgba(59,130,246,0.14)" />
+                  </svg>
+                </div>
+                <div class="dash-panel">
+                  <div class="panel-title" data-i18n="chart_2">Rotación por Centro</div>
+                  <div class="bars-box" data-dash-bars aria-hidden="true">
+                    <span style="height: 45%"></span>
+                    <span style="height: 70%"></span>
+                    <span style="height: 55%"></span>
+                    <span style="height: 85%"></span>
+                    <span style="height: 62%"></span>
+                    <span style="height: 92%" class="hi"></span>
+                    <span style="height: 78%"></span>
+                    <span style="height: 88%" class="hi"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dash-tables-row">
+                <div class="dash-panel mini-table">
+                  <div class="panel-title" data-i18n="tbl_1">Movimientos Recientes</div>
+                  <div class="t-row" data-dash-row="1-0"><span>ALM-01</span><span>FIFO</span><span class="pos">+12.4%</span></div>
+                  <div class="t-row" data-dash-row="1-1"><span>ALM-02</span><span>FEFO</span><span class="pos">+8.1%</span></div>
+                  <div class="t-row" data-dash-row="1-2"><span>CAJA-M</span><span>SQL</span><span class="neu">100%</span></div>
+                </div>
+                <div class="dash-panel mini-table">
+                  <div class="panel-title" data-i18n="tbl_2">Libro Mayor</div>
+                  <div class="t-row" data-dash-row="2-0"><span>AS-1042</span><span>Partida 2x</span><span class="pos">Cuadrado</span></div>
+                  <div class="t-row" data-dash-row="2-1"><span>AS-1043</span><span>Kardex</span><span class="pos">Cuadrado</span></div>
+                  <div class="t-row" data-dash-row="2-2"><span>AS-1044</span><span>Backup</span><span class="info">Local</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-panel" id="demo-panel">
+            <div class="demo-head">
+              <span class="panel-title" data-i18n="demo_title">Demo en vivo — añade un producto</span>
+              <button type="button" class="demo-reset" id="demo-reset" data-i18n="demo_reset" title="Reiniciar demo">Reset</button>
+            </div>
+            <div class="demo-form">
+              <input type="text" id="demo-name" placeholder="Producto (ej: Café)" maxlength="24" />
+              <input type="number" id="demo-qty" placeholder="Cant." min="1" max="9999" value="1" />
+              <input type="number" id="demo-price" placeholder="Precio USD" min="0" step="0.01" value="1.5" />
+              <button type="button" class="btn-demo-add" id="demo-add">+</button>
+            </div>
+            <div class="demo-rate">
+              <label for="demo-rate">USD → CUP</label>
+              <input type="range" id="demo-rate" min="100" max="500" step="5" value="320" />
+              <strong id="demo-rate-val">320</strong>
+            </div>
+            <div class="demo-table-wrap">
+              <table class="demo-table">
+                <thead>
+                  <tr><th>Producto</th><th>Cant.</th><th>USD</th><th>CUP</th><th></th></tr>
+                </thead>
+                <tbody id="demo-tbody"></tbody>
+              </table>
+              <div class="demo-total">
+                <span>Total</span>
+                <strong id="demo-total-usd">$0.00</strong>
+                <strong id="demo-total-cup">0 CUP</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="proyectos" class="section">
+    <div class="container">
+      <div class="section-header section-header-row reveal">
+        <div>
+          <h2 data-i18n="projects_title">Sistemas y Plataformas Desarrolladas</h2>
+          <p data-i18n="projects_subtitle">Soluciones reales construidas para resolver problemas de control financiero, logística y presencia comercial.</p>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filtrar proyectos">
+          <button class="filter-btn active" type="button" data-filter="all" data-i18n="filter_all">Todos</button>
+          <button class="filter-btn" type="button" data-filter="erp" data-i18n="filter_erp">ERP &amp; Gestión</button>
+          <button class="filter-btn" type="button" data-filter="web" data-i18n="filter_web">Web &amp; Negocios</button>
+        </div>
+      </div>
+
+      <div class="projects-track" id="projects-track">
+        <article class="project-card reveal" data-category="erp">
+          <div class="project-media">
+            <img src="assets/img/vortex-contable.jpg" alt="Vortex Contable Enterprise" loading="lazy" />
+            <span class="project-tag" data-i18n="tag_desktop">Escritorio / ERP</span>
+          </div>
+          <div class="project-body">
+            <h3>Vortex Contable Enterprise</h3>
+            <p class="project-desc" data-i18n="p1_desc">Sistema integral de contabilidad de partida doble y control de inventario para Mipymes. Diseñado para operar 100% offline con PostgreSQL local, soporte multimoneda (CUP, USD, MLC, EUR) e importación masiva desde Excel.</p>
+            <ul class="project-highlights">
+              <li data-i18n="p1_h1">Libro Mayor inmutable con trazabilidad y auditoría.</li>
+              <li data-i18n="p1_h2">Control de cuentas por cobrar/pagar, caja y bancos.</li>
+              <li data-i18n="p1_h3">Cero dependencia de conexión continua a internet.</li>
+            </ul>
+            <div class="tech-stack">
+              <span>Python</span><span>PostgreSQL</span><span>Desktop UI</span><span>Excel/XLSX</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-category="erp">
+          <div class="project-media gallery-container" data-images='["assets/img/sgi-dashboard.png","assets/img/sgi-login.png"]'>
+            <img src="assets/img/sgi-dashboard.png" alt="SGI 2.0 Inventario Bimoneda" loading="lazy" />
+            <span class="project-tag" data-i18n="tag_inventory">Gestión Bimoneda</span>
+            <button class="gallery-next" type="button" title="Ver siguiente captura" aria-label="Ver siguiente captura">›</button>
+          </div>
+          <div class="project-body">
+            <h3>SGI 2.0 — Inventario Bimoneda</h3>
+            <p class="project-desc" data-i18n="p2_desc">Plataforma de control de existencias y análisis financiero en tiempo real con tasa de cambio global USD/CUP. Optimizada para almacenes con múltiples centros de destino y control estricto de vencimientos.</p>
+            <ul class="project-highlights">
+              <li data-i18n="p2_h1">Kardex inmutable y rotación por lotes FIFO/FEFO.</li>
+              <li data-i18n="p2_h2">Alertas de stock crítico, mermas y créditos a centros.</li>
+              <li data-i18n="p2_h3">Respaldo de base de datos en un clic y control de roles.</li>
+            </ul>
+            <div class="tech-stack">
+              <span>Python / Django</span><span>SQL</span><span>JavaScript</span><span>Analytics</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-category="web">
+          <div class="project-media">
+            <img src="assets/img/clasico-comex.jpg" alt="Clásico Comex Comercio Exterior" loading="lazy" />
+            <span class="project-tag" data-i18n="tag_b2b">Portal Corporativo B2B</span>
+          </div>
+          <div class="project-body">
+            <h3>Clásico Comex — Comercio Exterior</h3>
+            <p class="project-desc" data-i18n="p3_desc">Sitio web corporativo orientado a la captación de clientes B2B para operaciones de importación/exportación entre España y Cuba, proyectando confianza institucional y trazabilidad operativa.</p>
+            <ul class="project-highlights">
+              <li data-i18n="p3_h1">Arquitectura enfocada en conversión y evaluación de operaciones.</li>
+              <li data-i18n="p3_h2">Visualización clara de protocolos aduanales y auditoría pre-embarque.</li>
+              <li data-i18n="p3_h3">Carga ultrarrápida optimizada para redes móviles e internacionales.</li>
+            </ul>
+            <div class="tech-stack">
+              <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>UI/UX B2B</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-category="web">
+          <div class="project-media gallery-container" data-images='["assets/img/cafe-garritas-1.jpg","assets/img/cafe-garritas-2.png","assets/img/cafe-garritas-3.jpg"]'>
+            <img src="assets/img/cafe-garritas-1.jpg" alt="Café & Garritas Web" loading="lazy" />
+            <span class="project-tag" data-i18n="tag_webapp">Web Comercial &amp; Reservas</span>
+            <button class="gallery-next" type="button" title="Ver siguiente captura" aria-label="Ver siguiente captura">›</button>
+          </div>
+          <div class="project-body">
+            <h3>Café &amp; Garritas — Cafetería &amp; Refugio</h3>
+            <p class="project-desc" data-i18n="p4_desc">Plataforma web diseñada para gestionar reservas de mesas, exhibir el menú temático y centralizar procesos de adopción responsable con una experiencia visual cálida y accesible.</p>
+            <ul class="project-highlights">
+              <li data-i18n="p4_h1">Flujo intuitivo de reservas y navegación por secciones.</li>
+              <li data-i18n="p4_h2">Catálogo interactivo de residentes para adopción.</li>
+              <li data-i18n="p4_h3">Diseño responsivo adaptado a dispositivos móviles.</li>
+            </ul>
+            <div class="tech-stack">
+              <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Responsive Design</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicios" class="section section-alt">
+    <div id="proceso" class="container">
+      <div class="section-header reveal">
+        <h2 data-i18n="services_title">¿Cómo puedo ayudar a tu negocio?</h2>
+        <p data-i18n="services_subtitle">Desarrollo práctico orientado a reducir costos operativos y automatizar tareas repetitivas.</p>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-cell bento-erp reveal">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18" /><path d="m19 9-5 5-4-4-3 3" /></svg>
+          </div>
+          <h3 data-i18n="s1_title">Sistemas de Gestión &amp; ERP</h3>
+          <p data-i18n="s1_desc">Control de inventarios, facturación, contabilidad multimoneda y reportes financieros hechos a la medida de tu flujo real, sin funciones innecesarias.</p>
+          <div class="bento-metrics">
+            <div><strong>3</strong><span data-i18n="bento_prod">sistemas en producción</span></div>
+            <div><strong>100%</strong><span data-i18n="bento_offline">offline-first</span></div>
+          </div>
+        </article>
+
+        <article class="bento-cell bento-desktop reveal">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" /><path d="M8 21h8" /><path d="M12 17v4" /></svg>
+          </div>
+          <h3 data-i18n="s2_title">Aplicaciones de Escritorio (Windows)</h3>
+          <p data-i18n="s2_desc">Software rápido, seguro y offline-first con bases de datos locales (PostgreSQL/SQLite) y exportación directa a Excel y PDF.</p>
+        </article>
+
+        <article class="bento-cell bento-web reveal">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>
+          </div>
+          <h3 data-i18n="s3_title">Desarrollo Web &amp; Automatización</h3>
+          <p data-i18n="s3_desc">Sitios corporativos de alta conversión, paneles administrativos web, extracción de datos y automatización de procesos comerciales.</p>
+        </article>
+
+        <article class="bento-cell bento-about reveal">
+          <span class="bento-eyebrow" data-i18n="bento_about_eyebrow">Sobre mí</span>
+          <h3 data-i18n="bento_about_title">Optimizacion e Innovacion.</h3>
+          <p data-i18n="bento_about_desc">Empecé con scripts para automatizar tareas y terminé construyendo ERPs que hoy usan empresas reales. Me obsesiona que el software funcione sin internet, sin excusas y sin errores de conciliación.</p>
+          <div class="tech-stack" style="margin-top:1rem">
+            <span>Python</span><span>Django</span><span>PostgreSQL</span><span>JavaScript</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="tech-showcase reveal">
+        <h3 class="tech-showcase-title" data-i18n="tech_title">Stack Tecnológico Principal</h3>
+        <div class="tech-badges-grid">
+          <span class="tech-badge">Python / Django</span>
+          <span class="tech-badge">PostgreSQL &amp; SQL</span>
+          <span class="tech-badge">JavaScript (ES6+)</span>
+          <span class="tech-badge">HTML5 &amp; CSS3 / Flexbox</span>
+          <span class="tech-badge">Offline-First Architecture</span>
+          <span class="tech-badge">Git &amp; Vercel / GitHub Pages</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="section">
+    <div class="container contact-box">
+      <div class="contact-info reveal">
+        <h2 data-i18n="contact_title">Hablemos de tu proyecto</h2>
+        <p data-i18n="contact_subtitle">Cuéntame qué proceso quieres automatizar o qué sistema necesita tu empresa. Te responderé con una propuesta técnica clara y sin compromiso.</p>
+        <div class="direct-links">
+          <a href="https://wa.me/5359761281?text=Hola%20Edwar,%20vi%20tu%20portafolio%20y%20me%20interesa%20cotizar%20un%20proyecto" target="_blank" rel="noopener" class="btn btn-whatsapp">WhatsApp Directo</a>
+          <a href="mailto:edwarsierra2006@gmail.com" class="btn btn-secondary">edwarsierra2006@gmail.com</a>
+        </div>
+      </div>
+
+      <form class="contact-form reveal" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="e100c698-b742-4d4c-a2d6-f9ccab849ad6" />
+        <input type="hidden" name="subject" value="Nuevo contacto desde el portafolio Edwar.dev" />
+        <input type="hidden" name="from_name" value="Portafolio Edwar.dev" />
+        <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <div class="form-group">
+          <label for="name" data-i18n="form_name">Nombre o Empresa</label>
+          <input type="text" id="name" name="name" required />
+        </div>
+        <div class="form-group">
+          <label for="contact" data-i18n="form_contact">WhatsApp o Correo Electrónico</label>
+          <input type="text" id="contact" name="contact" required />
+        </div>
+        <div class="form-group">
+          <label for="message" data-i18n="form_message">¿Qué necesitas desarrollar?</label>
+          <textarea id="message" name="message" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary full-width" data-i18n="form_submit">Enviar consulta</button>
+        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year"></span> Edwar Sierra — <span data-i18n="footer_rights">Desarrollo de Software a Medida.</span></p>
+      <div class="status-row">
+        <span class="status-item" id="status-site"><span class="status-dot"></span><span class="status-text">comprobando…</span></span>
+        <span class="status-sep">·</span>
+        <span class="status-item" id="status-gh"><span class="status-dot"></span><span class="status-text">GitHub API…</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/5359761281?text=Hola%20Edwar,%20vi%20tu%20portafolio%20y%20me%20interesa%20cotizar%20un%20proyecto" target="_blank" rel="noopener" class="whatsapp-float" aria-label="WhatsApp Directo" title="¡Hablemos por WhatsApp!">
+    <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.342l-.38-.003c-.133 0-.348.05-.53.248-.183.197-.703.687-.703 1.676 0 .99.722 1.948.822 2.081.1.134 1.417 2.16 3.434 3.032.483.208.86.332 1.155.425.486.155.928.133.278.081.303-.046 1.17-.478 1.335-.94.165-.465.165-.864.115-.94-.05-.077-.183-.12-.38-.218z"/>
+    </svg>
+  </a>
+
+  <div class="palette-overlay" id="palette-overlay" hidden>
+    <div class="palette" role="dialog" aria-modal="true" aria-label="Paleta de comandos">
+      <div class="palette-input-wrap">
+        <span class="palette-prompt">›</span>
+        <input type="text" id="palette-input" placeholder="Escribe un comando… (whoami, ls projects, hire, theme light)" autocomplete="off" spellcheck="false" />
+        <kbd>Esc</kbd>
+      </div>
+      <ul class="palette-list" id="palette-list" role="listbox"></ul>
+      <div class="palette-hint">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navegar</span>
+        <span><kbd>Enter</kbd> ejecutar</span>
+        <span><kbd>Ctrl</kbd>+<kbd>K</kbd> abrir/cerrar</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-core.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-python.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-sql.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-javascript.min.js" defer></script>
+
+  <script src="js/app.js" defer></script>
+  <script src="js/demo.js" defer></script>
+  <script src="js/palette.js" defer></script>
+  <script src="js/effects.js" defer></script>
+  <script src="js/narrative.js" defer></script>
+  <script src="js/theme.js" defer></script>
+  <script src="js/typewriter.js" defer></script>
+</body>
+>>>>>>> a0c8ab18f07b58394ac348a7dec4dbddc53dd01e
 </html>
