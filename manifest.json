@@ -1,0 +1,22 @@
+{
+  "name": "Edwar Sierra | Desarrollo de Software",
+  "short_name": "Edwar.dev",
+  "description": "Desarrollo de sistemas ERP, aplicaciones offline-first y plataformas web a medida.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#060913",
+  "theme_color": "#3b82f6",
+  "lang": "es",
+  "dir": "ltr",
+  "categories": ["business", "productivity", "developer"],
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
