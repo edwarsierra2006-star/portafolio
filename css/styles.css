@@ -201,12 +201,16 @@ body {
   font-family: "SF Mono", Menlo, Consolas, monospace;
   font-size: 0.78rem;
   line-height: 1.55;
-  /* Altura fija = 13 líneas (snippet más largo, sw.js) + padding vertical.
-     Se recalcula solo si cambias font-size o en el media query móvil. */
-  height: calc(13 * 1.55em + 1.7rem);
+  /* Altura fija en px (no em/rem) para que Safari iOS no la redondee distinto.
+     13 líneas * 1.55 * 12.48px (0.78rem) ≈ 251px + padding 27px ≈ 278px. */
+  height: 278px;
+  min-height: 278px;
+  max-height: 278px;
   overflow: hidden;
+  overflow-x: auto;
   color: #cbd5e1;
   white-space: pre;
+  -webkit-overflow-scrolling: touch;
 }
 .snippet-pre code { font-family: inherit; background: transparent !important; padding: 0 !important; }
 [data-theme="light"] .snippet-pre { color: #333; }
@@ -635,6 +639,7 @@ kbd {
 }
 
 @media (max-width: 768px) {
+  .hero-snippet { max-width: 100%; }
   .navbar-wrap { top: 0.5rem; }
   .nav-links a:not(.btn-nav) { display: none; }
   .nav-links { gap: 0.6rem; }
@@ -651,5 +656,11 @@ kbd {
   .demo-form { grid-template-columns: 1fr 55px 70px 28px; }
   .whatsapp-float { bottom: 1.5rem; right: 1.5rem; width: 48px; height: 48px; }
   /* El calc de .snippet-pre se recalcula solo con el font-size; no hace falta max-height */
-  .snippet-pre { font-size: 0.7rem; }
+  .snippet-pre {
+  font-size: 0.7rem;
+  /* 13 líneas * 1.55 * 11.2px (0.7rem) ≈ 226px + padding 27px ≈ 253px */
+  height: 253px;
+  min-height: 253px;
+  max-height: 253px;
+}
 }
