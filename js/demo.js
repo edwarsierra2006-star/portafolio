@@ -45,7 +45,8 @@
     let totalUSD = 0;
     if (!state.items.length) {
       const tr = document.createElement("tr");
-      tr.innerHTML = '<td colspan="5" class="demo-empty">Sin productos. Añade uno arriba 👆</td>';
+      const emptyMsg = (typeof window.__t === "function") ? window.__t("demo_empty") : "Sin productos. Añade uno arriba 👆";
+      tr.innerHTML = `<td colspan="5" class="demo-empty">${emptyMsg}</td>`;
       tbody.appendChild(tr);
     } else {
       state.items.forEach((it) => {

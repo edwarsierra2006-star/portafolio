@@ -25,9 +25,9 @@ const translations = {
     s1_title: "Sistemas de Gestión & ERP", s1_desc: "Control de inventarios, facturación, contabilidad multimoneda y reportes financieros hechos a la medida de tu flujo real, sin funciones innecesarias.",
     s2_title: "Aplicaciones de Escritorio (Windows)", s2_desc: "Software rápido, seguro y offline-first con bases de datos locales (PostgreSQL/SQLite) y exportación directa a Excel y PDF.",
     s3_title: "Desarrollo Web & Automatización", s3_desc: "Sitios corporativos de alta conversión, paneles administrativos web, extracción de datos y automatización de procesos comerciales.",
-    bento_prod: "sistemas en producción", bento_offline: "offline-first",
-    bento_about_eyebrow: "Sobre mí", bento_about_title: "20 años, código desde los 15.",
-    bento_about_desc: "Empecé con scripts para automatizar tareas del negocio familiar y terminé construyendo ERPs que hoy usan empresas reales. Me obsesiona que el software funcione sin internet, sin excusas y sin errores de conciliación.",
+    bento_prod: "sistemas producidos y páginas levantadas", bento_offline: "offline-first",
+    bento_about_eyebrow: "Sobre mí", bento_about_title: "Optimización e Innovación.",
+    bento_about_desc: "Empecé con scripts para automatizar tareas y terminé construyendo ERPs que hoy usan empresas reales. Me obsesiona que el software funcione sin internet, sin excusas y sin errores de conciliación.",
     tech_title: "Stack Tecnológico Principal",
     contact_title: "Hablemos de tu proyecto",
     contact_subtitle: "Cuéntame qué proceso quieres automatizar o qué sistema necesita tu empresa. Te responderé con una propuesta técnica clara y sin compromiso.",
@@ -37,12 +37,15 @@ const translations = {
     form_error: "❌ No se pudo enviar. Intenta por WhatsApp o correo:",
     form_not_configured: "⚠️ El formulario aún no está configurado. Escríbeme directamente:",
     footer_rights: "Desarrollo de Software a Medida.",
-    demo_title: "Demo en vivo — añade un producto", demo_reset: "Reset"
+    demo_title: "Demo en vivo — añade un producto", demo_reset: "Reset",
+    demo_ph_name: "Producto (ej: Café)", demo_ph_qty: "Cant.", demo_ph_price: "Precio USD",
+    demo_th_product: "Producto", demo_th_qty: "Cant.", demo_total: "Total",
+    demo_empty: "Sin productos. Añade uno arriba 👆"
   },
   en: {
     nav_projects: "Projects", nav_services: "Services", nav_process: "Methodology", nav_contact: "Get a Quote",
     hero_badge: "Available for freelance projects",
-    hero_title: 'Custom software that <span class="h1-accent">streamlines operations and</span> scales your business.',
+    hero_title: 'Custom software that <span class="h1-accent">streamlines your operations and</span> scales your business.',
     hero_subtitle: "I build offline-first accounting and inventory systems, desktop applications, and high-performance web platforms engineered to eliminate manual workflows and operational errors.",
     hero_cta_primary: "Request a free consultation", hero_cta_secondary: "View case studies",
     metric_1_title: "Offline-First", metric_2_title: "SQL & Backend", metric_3_title: "100% Custom",
@@ -64,9 +67,9 @@ const translations = {
     s1_title: "Management Systems & Custom ERP", s1_desc: "Inventory tracking, invoicing, multi-currency accounting, and financial reporting tailored to your exact workflow—without bloated features.",
     s2_title: "Desktop Applications (Windows)", s2_desc: "Fast, secure, offline-first software powered by local SQL databases (PostgreSQL/SQLite) with direct Excel and PDF exports.",
     s3_title: "Web Development & Automation", s3_desc: "High-converting corporate websites, custom admin dashboards, data extraction, and commercial workflow automation.",
-    bento_prod: "systems in production", bento_offline: "offline-first",
-    bento_about_eyebrow: "About me", bento_about_title: "20 years old, coding since 15.",
-    bento_about_desc: "I started with scripts to automate tasks at the family business and ended up building ERPs used by real companies today. I'm obsessed with software that runs without internet, without excuses, and without reconciliation errors.",
+    bento_prod: "systems shipped and sites launched", bento_offline: "offline-first",
+    bento_about_eyebrow: "About me", bento_about_title: "Optimization & Innovation.",
+    bento_about_desc: "I started with scripts to automate tasks and ended up building ERPs used by real companies today. I'm obsessed with software that runs without internet, without excuses, and without reconciliation errors.",
     tech_title: "Core Tech Stack",
     contact_title: "Let's discuss your project",
     contact_subtitle: "Tell me which workflow you want to automate or what system your company needs. I will reply with a clear technical proposal.",
@@ -76,11 +79,20 @@ const translations = {
     form_error: "❌ Could not send. Please try WhatsApp or email:",
     form_not_configured: "⚠️ Form not configured yet. Contact me directly:",
     footer_rights: "Custom Software Development.",
-    demo_title: "Live demo — add a product", demo_reset: "Reset"
+    demo_title: "Live demo — add a product", demo_reset: "Reset",
+    demo_ph_name: "Product (e.g. Coffee)", demo_ph_qty: "Qty", demo_ph_price: "Price USD",
+    demo_th_product: "Product", demo_th_qty: "Qty", demo_total: "Total",
+    demo_empty: "No products. Add one above 👆"
   }
 };
 
 let currentLang = localStorage.getItem("portfolio_lang") || "es";
+
+function t(key) {
+  const l = translations[currentLang] ? currentLang : "es";
+  return (translations[l] && translations[l][key]) || (translations.es && translations.es[key]) || key;
+}
+window.__t = t;
 
 const dashTabs = {
   sgi: {
@@ -182,19 +194,54 @@ function renderDashTab(tabKey, lang) {
 
 function applyLanguage(lang) {
   const safeLang = translations[lang] ? lang : "es";
+  currentLang = safeLang;
   document.documentElement.lang = safeLang;
+
+  // data-i18n: solo texto (seguro, no rompe SVGs ni spans internos)
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.getAttribute("data-i18n");
-    if (key && translations[safeLang][key]) el.textContent = translations[safeLang][key];
+    const val = translations[safeLang][key];
+    if (val) el.textContent = val;
   });
+
+  // data-i18n-html: permite innerHTML controlado (hero_title con span)
   document.querySelectorAll("[data-i18n-html]").forEach((el) => {
     const key = el.getAttribute("data-i18n-html");
-    if (key && translations[safeLang][key]) el.innerHTML = translations[safeLang][key];
+    const val = translations[safeLang][key];
+    if (val) el.innerHTML = val;
   });
+
+  // Extras del panel demo (sin tocar index.html)
+  const phMap = { "demo-name": "demo_ph_name", "demo-qty": "demo_ph_qty", "demo-price": "demo_ph_price" };
+  Object.keys(phMap).forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.setAttribute("placeholder", translations[safeLang][phMap[id]] || el.placeholder);
+  });
+  const demoThs = document.querySelectorAll(".demo-table thead th");
+  if (demoThs.length >= 2) {
+    demoThs[0].textContent = translations[safeLang].demo_th_product || demoThs[0].textContent;
+    demoThs[1].textContent = translations[safeLang].demo_th_qty || demoThs[1].textContent;
+  }
+  const demoTot = document.querySelector(".demo-total > span");
+  if (demoTot) demoTot.textContent = translations[safeLang].demo_total || demoTot.textContent;
+  document.querySelectorAll(".demo-empty").forEach((el) => {
+    el.textContent = translations[safeLang].demo_empty || el.textContent;
+  });
+
   const langBtn = document.getElementById("lang-toggle");
   if (langBtn) langBtn.textContent = safeLang === "es" ? "EN" : "ES";
   try { localStorage.setItem("portfolio_lang", safeLang); } catch (_) {}
   renderDashTab(dashState.tab, safeLang);
+}
+
+/* Listener del botón EN/ES (faltaba: causa raíz de que el inglés no funcionara) */
+function initLanguage() {
+  const langToggle = document.getElementById("lang-toggle");
+  if (!langToggle) return;
+  langToggle.addEventListener("click", () => {
+    currentLang = currentLang === "es" ? "en" : "es";
+    applyLanguage(currentLang);
+  });
 }
 
 function initDashTabs() {
@@ -235,7 +282,7 @@ function initContactForm() {
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!submitBtn) return;
-    const t = translations[currentLang] || translations.es;
+    const tr = translations[currentLang] || translations.es;
     const keyInput = form.querySelector('[name="access_key"]');
     const accessKey = (keyInput ? keyInput.value : "").trim();
     const configured = accessKey && !accessKey.includes("TU_") && accessKey !== "YOUR_WEB3FORMS_ACCESS_KEY";
@@ -245,11 +292,11 @@ function initContactForm() {
       statusEl.className = "form-status error";
       statusEl.innerHTML = msg + ' <a href="https://wa.me/5359761281" target="_blank" rel="noopener">WhatsApp</a> · <a href="mailto:edwarsierra2006@gmail.com">edwarsierra2006@gmail.com</a>';
     };
-    if (!configured) { showFallback(t.form_not_configured); return; }
+    if (!configured) { showFallback(tr.form_not_configured); return; }
 
     const originalText = submitBtn.textContent;
     submitBtn.disabled = true;
-    submitBtn.textContent = t.form_sending;
+    submitBtn.textContent = tr.form_sending;
     if (statusEl) { statusEl.textContent = ""; statusEl.className = "form-status"; }
 
     try {
@@ -257,12 +304,12 @@ function initContactForm() {
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.success !== false) {
         form.reset();
-        if (statusEl) { statusEl.className = "form-status success"; statusEl.textContent = t.form_success; }
-        submitBtn.textContent = t.form_sent;
-        setTimeout(() => { submitBtn.textContent = t.form_submit; submitBtn.disabled = false; }, 2500);
+        if (statusEl) { statusEl.className = "form-status success"; statusEl.textContent = tr.form_success; }
+        submitBtn.textContent = tr.form_sent;
+        setTimeout(() => { submitBtn.textContent = tr.form_submit; submitBtn.disabled = false; }, 2500);
       } else { throw new Error(data.message || "Submit failed"); }
     } catch (_) {
-      showFallback(t.form_error);
+      showFallback(tr.form_error);
       submitBtn.textContent = originalText;
       submitBtn.disabled = false;
     }
@@ -276,13 +323,12 @@ function initServiceWorker() {
   });
 }
 
-/* Status footer: latencia real al propio sitio + GitHub API opcional */
-const GITHUB_USERNAME = ""; // Ej: "edwarsierra" — si lo rellenas, muestra el nº de repos
+/* Status footer: latencia real al propio sitio + GitHub API */
+const GITHUB_USERNAME = "edwarsierra2006-star";
 
 async function initStatus() {
   const siteEl = document.getElementById("status-site");
   const ghEl = document.getElementById("status-gh");
-  const t = translations[currentLang] || translations.es;
 
   if (siteEl) {
     const t0 = performance.now();
@@ -325,6 +371,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
   applyLanguage(currentLang);
+  initLanguage();
   initDashTabs();
 
   const filterButtons = document.querySelectorAll(".filter-btn");
