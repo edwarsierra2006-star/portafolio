@@ -1,7 +1,7 @@
 /* Command palette estilo VS Code / Linear. Ctrl+K o Cmd+K. */
 (function () {
   const COMMANDS = [
-    { id: "whoami", desc: "Sobre Edwar", run: () => scrollTo("#contacto") },
+    { id: "whoami", desc: "Sobre Edward", run: () => scrollTo("#contacto") },
     { id: "ls projects", desc: "Lista los proyectos", run: () => scrollTo("#proyectos") },
     { id: "cat vortex", desc: "Vortex Contable Enterprise", run: () => scrollTo("#proyectos") },
     { id: "cat sgi", desc: "SGI 2.0 Inventario Bimoneda", run: () => scrollTo("#proyectos") },
@@ -29,7 +29,7 @@
   function openWhatsApp() {
     window.open(
       "https://wa.me/5359761281?text=" +
-        encodeURIComponent("Hola Edwar, vi tu portafolio y me interesa cotizar un proyecto"),
+        encodeURIComponent("Hola Edward, vi tu portafolio y me interesa cotizar un proyecto"),
       "_blank", "noopener"
     );
   }

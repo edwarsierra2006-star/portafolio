@@ -1,4 +1,4 @@
-/* Scroll narrativo del mockup + wheel horizontal en el track de proyectos. */
+/* Scroll narrativo del mockup (solo desktop). Sin carrusel horizontal. */
 (function () {
   let manualOverride = 0;
 
@@ -9,13 +9,10 @@
   }
 
   function init() {
-    // Click manual gana por 3s
     document.querySelectorAll("[data-dash-tab]").forEach((b) => {
       b.addEventListener("click", () => { manualOverride = Date.now(); });
     });
 
-    // Scroll narrative: secciones disparan tabs
-    // En móvil el mockup queda fuera de pantalla al llegar a estas secciones: no hace falta cambiar pestañas
     if ("IntersectionObserver" in window && !window.matchMedia("(max-width: 980px)").matches) {
       const map = [
         { sel: ".hero", tab: "sgi" },
@@ -37,21 +34,6 @@
         const el = document.querySelector(m.sel);
         if (el) io.observe(el);
       });
-    }
-
-    // Wheel horizontal en projects-track (solo desktop con hover)
-    const track = document.getElementById("projects-track");
-    if (track && window.matchMedia("(hover: hover) and (min-width: 769px)").matches) {
-      track.addEventListener(
-        "wheel",
-        (e) => {
-          if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-            e.preventDefault();
-            track.scrollLeft += e.deltaY;
-          }
-        },
-        { passive: false }
-      );
     }
   }
 
