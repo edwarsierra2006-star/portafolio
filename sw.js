@@ -3,8 +3,7 @@
    - Assets: cache-first + revalidación en background
    - Instalación resiliente: si falta una imagen no rompe el SW
 */
-const CACHE_NAME = "edwar-dev-v7";
-
+const CACHE_NAME = "edwar-dev-v8";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -25,6 +24,29 @@ const CORE_ASSETS = [
   "./assets/img/cafe-garritas-1.jpg",
   "./assets/img/cafe-garritas-2.png",
   "./assets/img/cafe-garritas-3.jpg"
+  const CORE_ASSETS = [
+  "./",
+  "./index.html",
+  "./css/styles.css",
+  "./js/app.js",
+  "./js/demo.js",
+  "./js/palette.js",
+  "./js/effects.js",
+  "./js/narrative.js",
+  "./js/theme.js",
+  "./js/typewriter.js",
+  "./manifest.json",
+  "./favicon.svg",
+  "./assets/img/vortex-contable.jpg",
+  "./assets/img/sgi-dashboard.png",
+  "./assets/img/sgi-login.png",
+  "./assets/img/clasico-comex.jpg",
+  "./assets/img/cafe-garritas-1.jpg",
+  "./assets/img/cafe-garritas-2.png",
+  "./assets/img/cafe-garritas-3.jpg",
+  "./assets/img/mercado-malecon-1.jpg",
+  "./assets/img/mercado-malecon-2.jpg",
+  "./assets/img/mercado-malecon-3.jpg"
 ];
 
 self.addEventListener("install", (event) => {
